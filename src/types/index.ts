@@ -1,4 +1,4 @@
-export type Dialect = 'ku_sorani' | 'ku_badini' | 'ku_kurmanji' | 'ku_hawrami' | 'ar' | 'en';
+export type Dialect = 'ku_sorani' | 'ku_badini' | 'ku_kurmanji' | 'ku_hawrami' | 'ar' | 'ar_iraqi' | 'en';
 
 export type FieldType = 
   | 'TEXT'
@@ -10,6 +10,15 @@ export type FieldType =
   | 'DATE'
   | 'LINK_FIELD'
   | 'SUB_TABLE';
+
+export interface FieldValidationRule {
+  pattern?: string; // Regex pattern (e.g. for email, phone)
+  min?: number; // Minimum numeric value
+  max?: number; // Maximum numeric value
+  minLength?: number; // Minimum text length
+  maxLength?: number; // Maximum character limit
+  customMessage?: string; // Optional custom validation message
+}
 
 export interface FieldDefinition {
   id: string;
@@ -31,10 +40,41 @@ export interface FieldDefinition {
     }>;
   };
   required?: boolean;
+  validation?: FieldValidationRule;
 }
 
 export interface SheetRecord {
   id: string;
+  [key: string]: any;
+}
+
+export interface RowTemplate {
+  id: string;
+  name: string;
+  description?: string;
+  badgeColor?: string; // e.g. 'emerald', 'indigo', 'amber'
+  values: Record<string, any>;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  recordId: string;
+  rowIdentifier?: string; // e.g. "INV-2026-001", customer name, or row number
+  fieldKey: string;
+  fieldName: string;
+  oldValue: any;
+  newValue: any;
+  changedBy: string; // User who made the change
+  timestamp: string;
+  actionType: 'CREATE' | 'UPDATE' | 'DELETE' | 'BULK_DELETE' | 'CSV_IMPORT';
+}
+
+export interface SheetMetadata {
+  auditLogs?: AuditLogEntry[];
+  rowTemplates?: RowTemplate[];
+  description?: string;
+  lastEditedBy?: string;
+  lastEditedAt?: string;
   [key: string]: any;
 }
 
@@ -51,6 +91,9 @@ export interface SheetModel {
   isPublicSeo: boolean;
   fields: FieldDefinition[];
   records: SheetRecord[];
+  metadata?: SheetMetadata;
+  auditLogs?: AuditLogEntry[];
+  rowTemplates?: RowTemplate[];
 }
 
 export interface BlockedIpEntry {
@@ -64,8 +107,13 @@ export interface BlockedIpEntry {
 
 export interface WebhookConfig {
   id: string;
+  name?: string;
   targetUrl: string;
-  event: 'RECORD_CREATED' | 'RECORD_UPDATED' | 'APPROVAL_NEEDED';
+  event: 'RECORD_CREATED' | 'RECORD_UPDATED' | 'ALL_CHANGES' | 'APPROVAL_NEEDED';
   platform: 'n8n' | 'Zapier' | 'Make' | 'Custom';
+  sheetId?: string; // undefined or 'ALL' indicates all sheets
   isActive: boolean;
+  secretToken?: string;
+  lastTriggeredAt?: string;
+  lastStatus?: 'SUCCESS' | 'FAILED' | 'PENDING';
 }

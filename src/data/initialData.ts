@@ -116,6 +116,32 @@ export const INITIAL_CUSTOMERS: SheetModel = {
       status: 'ڕاگیراو (Blocked)',
     },
   ],
+  rowTemplates: [
+    {
+      id: 'tpl_cust_vip',
+      name: 'کڕیاری VIP هەولێر (VIP Erbil Client)',
+      description: 'کڕیاری تایبەت بە سنووری قەرزی ۱۰ هەزار دۆلار',
+      badgeColor: 'emerald',
+      values: {
+        city: 'هەولێر (Erbil)',
+        status: 'تایبەت (VIP)',
+        credit_limit_usd: 10000,
+        old_debt_usd: 0,
+      },
+    },
+    {
+      id: 'tpl_cust_standard',
+      name: 'کڕیاری چالاکی ستاندارد (Standard Active)',
+      description: 'تۆماری ئاسایی بە دۆخی چالاک و شاری سلێمانی',
+      badgeColor: 'indigo',
+      values: {
+        city: 'سلێمانی (Sulaymaniyah)',
+        status: 'چالاک (Active)',
+        credit_limit_usd: 2500,
+        old_debt_usd: 0,
+      },
+    },
+  ],
 };
 
 export const INITIAL_INVOICES: SheetModel = {
@@ -178,6 +204,11 @@ export const INITIAL_INVOICES: SheetModel = {
       nameAr: 'المادة / الخدمة',
       nameEn: 'Item Description',
       type: 'TEXT',
+      validation: {
+        minLength: 2,
+        maxLength: 100,
+        customMessage: 'ناوی کاڵا پێویستە لەنێوان ٢ بۆ ١٠٠ پیت بێت (Length: 2-100)',
+      },
     },
     {
       id: 'f_inv_price',
@@ -188,6 +219,10 @@ export const INITIAL_INVOICES: SheetModel = {
       nameAr: 'سعر المفرد ($)',
       nameEn: 'Unit Price ($)',
       type: 'CURRENCY_USD',
+      validation: {
+        min: 0,
+        customMessage: 'نرخ ناتوانێت ژمارەی نەرێنی بێت (Min: 0)',
+      },
     },
     {
       id: 'f_inv_qty',
@@ -198,6 +233,10 @@ export const INITIAL_INVOICES: SheetModel = {
       nameAr: 'الكمية',
       nameEn: 'Quantity',
       type: 'NUMBER',
+      validation: {
+        min: 1,
+        customMessage: 'بڕ ناتوانێت لە ١ کەمتر بێت (Min: 1)',
+      },
     },
     {
       id: 'f_inv_total_usd',
@@ -296,6 +335,124 @@ export const INITIAL_INVOICES: SheetModel = {
       cust_old_debt: 0,
       payment_status: 'نیوەدراوە (Partial)',
       approval_status: 'لە چاوەڕوانیدا (Pending)',
+    },
+  ],
+  metadata: {
+    description: 'پسوولەکانی فرۆشتنی سیستم لەگەڵ بەستنەوەی کڕیار و ژمێریاری',
+    lastEditedBy: 'ئەحمەد سلێمان (Admin)',
+    lastEditedAt: '2026-10-15 09:30',
+    auditLogs: [
+      {
+        id: 'log_seed_1',
+        recordId: 'inv_101',
+        rowIdentifier: 'INV-2026-001',
+        fieldKey: 'payment_status',
+        fieldName: 'دۆخی پارەدان',
+        oldValue: 'چاوەڕوان (Pending)',
+        newValue: 'دراوە (Paid)',
+        changedBy: 'سارا عەلی (ژمێریار / Accountant)',
+        timestamp: '2026-10-15 09:12',
+        actionType: 'UPDATE',
+      },
+      {
+        id: 'log_seed_2',
+        recordId: 'inv_101',
+        rowIdentifier: 'INV-2026-001',
+        fieldKey: 'approval_status',
+        fieldName: 'ڕەزامەندی بەڕێوەبەر',
+        oldValue: 'لە چاوەڕوانیدا (Pending)',
+        newValue: 'پەسەندکراو (Approved)',
+        changedBy: 'ئەحمەد سلێمان (بەڕێوەبەر / Admin)',
+        timestamp: '2026-10-15 09:20',
+        actionType: 'UPDATE',
+      },
+      {
+        id: 'log_seed_3',
+        recordId: 'inv_102',
+        rowIdentifier: 'INV-2026-002',
+        fieldKey: 'qty',
+        fieldName: 'بڕ / دانە',
+        oldValue: 3,
+        newValue: 5,
+        changedBy: 'کاروان مەحموود (فرۆشتن / Sales)',
+        timestamp: '2026-10-15 09:45',
+        actionType: 'UPDATE',
+      },
+    ],
+  },
+  auditLogs: [
+    {
+      id: 'log_seed_1',
+      recordId: 'inv_101',
+      rowIdentifier: 'INV-2026-001',
+      fieldKey: 'payment_status',
+      fieldName: 'دۆخی پارەدان',
+      oldValue: 'چاوەڕوان (Pending)',
+      newValue: 'دراوە (Paid)',
+      changedBy: 'سارا عەلی (ژمێریار / Accountant)',
+      timestamp: '2026-10-15 09:12',
+      actionType: 'UPDATE',
+    },
+    {
+      id: 'log_seed_2',
+      recordId: 'inv_101',
+      rowIdentifier: 'INV-2026-001',
+      fieldKey: 'approval_status',
+      fieldName: 'ڕەزامەندی بەڕێوەبەر',
+      oldValue: 'لە چاوەڕوانیدا (Pending)',
+      newValue: 'پەسەندکراو (Approved)',
+      changedBy: 'ئەحمەد سلێمان (بەڕێوەبەر / Admin)',
+      timestamp: '2026-10-15 09:20',
+      actionType: 'UPDATE',
+    },
+    {
+      id: 'log_seed_3',
+      recordId: 'inv_102',
+      rowIdentifier: 'INV-2026-002',
+      fieldKey: 'qty',
+      fieldName: 'بڕ / دانە',
+      oldValue: 3,
+      newValue: 5,
+      changedBy: 'کاروان مەحموود (فرۆشتن / Sales)',
+      timestamp: '2026-10-15 09:45',
+      actionType: 'UPDATE',
+    },
+  ],
+  rowTemplates: [
+    {
+      id: 'tpl_cash',
+      name: 'فرۆشتنی نەقد (Cash Sale)',
+      description: 'پسوولەی نەقد بە پارەدانی تەواو و پەسەندکراو',
+      badgeColor: 'emerald',
+      values: {
+        payment_status: 'دراوە (Paid)',
+        approval_status: 'پەسەندکراو (Approved)',
+        qty: 1,
+        unit_price_usd: 150,
+      },
+    },
+    {
+      id: 'tpl_credit',
+      name: 'فرۆشتنی قەرز (Credit / Deferred)',
+      description: 'پسوولەی قەرز لەگەڵ پێداویستی پەسەندکردنی بەڕێوەبەر',
+      badgeColor: 'amber',
+      values: {
+        payment_status: 'قەرز (Credit)',
+        approval_status: 'لە چاوەڕوانیدا (Pending)',
+        qty: 1,
+      },
+    },
+    {
+      id: 'tpl_vip',
+      name: 'داواکاری کۆمپانیا (VIP Bulk Sale)',
+      description: 'داواکاری بڕی زۆر بۆ کۆمپانیا و فرۆشیارانی گەورە',
+      badgeColor: 'indigo',
+      values: {
+        payment_status: 'دراوە (Paid)',
+        approval_status: 'پەسەندکراو (Approved)',
+        qty: 10,
+        unit_price_usd: 500,
+      },
     },
   ],
 };
@@ -418,6 +575,32 @@ export const INITIAL_INVENTORY: SheetModel = {
       min_level: 5,
     },
   ],
+  rowTemplates: [
+    {
+      id: 'tpl_inv_elec',
+      name: 'ئامێری ئەلیکترۆنی (Electronics Device)',
+      description: 'کەرەستەی ئەلیکترۆنی بە ئاستی هۆشداری ٥ دانە',
+      badgeColor: 'indigo',
+      values: {
+        category: 'ئەلیکترۆنیات',
+        min_level: 5,
+        stock_qty: 10,
+        cost_usd: 100,
+        sell_usd: 150,
+      },
+    },
+    {
+      id: 'tpl_inv_stock',
+      name: 'کەلوپەلی کۆگای گشتی (General Stock Item)',
+      description: 'پڕکردنەوەی خێرای کەرەستەی نوێ بۆ کۆگا',
+      badgeColor: 'amber',
+      values: {
+        category: 'گشتی',
+        min_level: 10,
+        stock_qty: 25,
+      },
+    },
+  ],
 };
 
 export const INITIAL_APPROVALS: SheetModel = {
@@ -512,6 +695,30 @@ export const INITIAL_APPROVALS: SheetModel = {
       status: 'پێداچوونەوە (Under Review)',
     },
   ],
+  rowTemplates: [
+    {
+      id: 'tpl_app_expense',
+      name: 'خەرجی کۆمپانیا (Office Expenses)',
+      description: 'داواکاری ئاسایی خەرجی ڕۆژانە بە دۆخی پێداچوونەوە',
+      badgeColor: 'indigo',
+      values: {
+        req_type: 'خەرجی کۆمپانیا ($)',
+        status: 'پێداچوونەوە (Under Review)',
+        amount_usd: 100,
+      },
+    },
+    {
+      id: 'tpl_app_approved_purchase',
+      name: 'کڕینی کەلوپەل (Approved Equipment)',
+      description: 'کڕینی ڕاستەوخۆ بە ڕەزامەندی پەسەندکراو',
+      badgeColor: 'emerald',
+      values: {
+        req_type: 'کڕینی کەرەستە',
+        status: 'پەسەندکرا (Approved)',
+        amount_usd: 500,
+      },
+    },
+  ],
 };
 
 export const INITIAL_BLOCKED_IPS: BlockedIpEntry[] = [
@@ -544,16 +751,34 @@ export const INITIAL_BLOCKED_IPS: BlockedIpEntry[] = [
 export const INITIAL_WEBHOOKS: WebhookConfig[] = [
   {
     id: 'wh_1',
+    name: 'ئاگاداری پسوولەی نوێ لە تێلێگرام (n8n Telegram Alert)',
     targetUrl: 'https://n8n.mycompany.krd/webhook/new-invoice',
     event: 'RECORD_CREATED',
     platform: 'n8n',
+    sheetId: 'sheet_invoices',
     isActive: true,
+    lastTriggeredAt: '2026-10-14 14:22',
+    lastStatus: 'SUCCESS',
   },
   {
     id: 'wh_2',
-    targetUrl: 'https://hooks.zapier.com/hooks/catch/12345/sales-alert',
-    event: 'APPROVAL_NEEDED',
+    name: 'هاوکاتکردنی داتای کڕیاران لەگەڵ Google Sheets (Zapier Sync)',
+    targetUrl: 'https://hooks.zapier.com/hooks/catch/98765/crm-sync',
+    event: 'ALL_CHANGES',
     platform: 'Zapier',
+    sheetId: 'sheet_customers',
     isActive: true,
+    lastTriggeredAt: '2026-10-14 13:45',
+    lastStatus: 'SUCCESS',
+  },
+  {
+    id: 'wh_3',
+    name: 'ئاگاداری کەمبوونەوەی کۆگا و مەخزەن (Make / Integromat)',
+    targetUrl: 'https://hook.eu1.make.com/abc123inventoryalert',
+    event: 'RECORD_UPDATED',
+    platform: 'Make',
+    sheetId: 'sheet_inventory',
+    isActive: false,
+    lastStatus: 'PENDING',
   },
 ];
